@@ -71,6 +71,8 @@
   @ini_set('session.use_only_cookies', (SESSION_FORCE_COOKIE_USE == 'True') ? 1 : 0);
 
   Session::start();
+  // set SID empty since admin cookies are compelled
+  $SID = '';
 
 // set the language
   if (!isset($_SESSION['language']) || isset($_GET['language'])) {
