@@ -24,7 +24,7 @@
   }
 ?>
 
-  <div class="row mb-2">
+  <div class="row mb-2 cd-gender">
     <label id="atGenderLabel" class="col-form-label col-sm-3 text-start text-sm-end"><?= ENTRY_GENDER ?></label>
     <div class="col-sm-9 ">
 
