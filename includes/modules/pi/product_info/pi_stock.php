@@ -32,7 +32,7 @@
     function getOutput() {
       $on_hand = $GLOBALS['product']->get('in_stock');
       
-      $stock_message = ($on_hand < PI_STOCK_TRIGGER) ? PI_STOCK_OOS : PI_STOCK_AVAILABLE;
+      $stock_message = ($on_hand <= PI_STOCK_TRIGGER) ? PI_STOCK_OOS : PI_STOCK_AVAILABLE;
       
       $tpl_data = ['group' => $this->group, 'file' => __FILE__];
       include 'includes/modules/block_template.php';
