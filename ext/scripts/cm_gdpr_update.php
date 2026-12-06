@@ -29,7 +29,9 @@
             switch($_POST['action']) {
               case 'delete':
               $db->query("DELETE FROM reviews WHERE customers_id = '" . $cID . "' AND reviews_id = '" . $flag . "'");
-              $db->query("DELETE FROM reviews_description WHERE reviews_id = '" . $flag . "'");
+              if (mysqli_affected_rows($db) > 0) {
+                $db->query("DELETE FROM reviews_description WHERE reviews_id = '" . $flag . "'");
+              }
               break;
               case 'anonymize':
               $db->query(sprintf(<<<'EOSQL'
@@ -47,7 +49,9 @@ EOSQL
             switch($_POST['action']) {
               case 'delete':
               $db->query("DELETE FROM testimonials WHERE customers_id = '" . $cID . "' AND testimonials_id = '" . $flag . "'");
-              $db->query("DELETE FROM testimonials_description WHERE testimonials_id = '" . $flag . "'");
+              if (mysqli_affected_rows($db) > 0) {
+                $db->query("DELETE FROM testimonials_description WHERE testimonials_id = '" . $flag . "'");
+              }
               break;
               case 'anonymize':
               $db->query(sprintf(<<<'EOSQL'
