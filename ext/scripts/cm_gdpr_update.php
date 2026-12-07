@@ -73,6 +73,15 @@ EOSQL
           unset($_COOKIE[$_cookie_sess]);
         break;
       }
+    
+      if (in_array($_POST['do'], ['review', 'testimonial', 'notification', 'ip', 'cookies'], true)) {
+        error_log(sprintf(
+          'cm_gdpr_update: customer=%d do=%s action=%s',
+          $cID,
+          $_POST['do'],
+          isset($_POST['action']) ? preg_replace('/[^a-z]/', '', strtolower((string)$_POST['action'])) : '-'
+        ));
+      }
     }
   }
 
