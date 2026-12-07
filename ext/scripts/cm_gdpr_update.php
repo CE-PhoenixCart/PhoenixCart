@@ -24,7 +24,7 @@
       switch($_POST['do']) {
         case 'review':
           $flag = (int)($_POST['review_id'] ?? 0);
-          $anon = Text::input($_POST['anon']);
+          $anon = Text::input($_POST['anon'] ?? '--');
           if (isset($_POST['action'])) {
             switch($_POST['action']) {
               case 'delete':
@@ -42,7 +42,7 @@ EOSQL
           break;
         case 'testimonial':
           $flag = (int)($_POST['testimonial_id'] ?? 0);
-          $anon = Text::input($_POST['anon']);
+          $anon = Text::input($_POST['anon'] ?? '--');
           if (isset($_POST['action'])) {
             switch($_POST['action']) {
               case 'delete':
