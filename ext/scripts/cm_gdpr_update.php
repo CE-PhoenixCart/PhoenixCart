@@ -23,7 +23,7 @@
     if (isset($_POST['do'])) {
       switch($_POST['do']) {
         case 'review':
-          $flag = (int)$_POST['review_id'];
+          $flag = (int)($_POST['review_id'] ?? 0);
           $anon = Text::input($_POST['anon']);
           if (isset($_POST['action'])) {
             switch($_POST['action']) {
@@ -41,7 +41,7 @@ EOSQL
           }
           break;
         case 'testimonial':
-          $flag = (int)$_POST['testimonial_id'];
+          $flag = (int)($_POST['testimonial_id'] ?? 0);
           $anon = Text::input($_POST['anon']);
           if (isset($_POST['action'])) {
             switch($_POST['action']) {
@@ -59,11 +59,11 @@ EOSQL
           }
           break;
         case 'notification':
-          $flag = (int)$_POST['notification_id'];
+          $flag = (int)($_POST['notification_id'] ?? 0);
           $db->query("DELETE FROM products_notifications WHERE customers_id = '" . $cID . "' AND products_id = '" . $flag . "'");
           break;
         case 'ip':
-          $flag = Text::input($_POST['ip_id']);
+          $flag = Text::input($_POST['ip_id'] ?? 'ip');
           $db->query("UPDATE action_recorder SET identifier = '::anonymized::' WHERE identifier = '" . $db->escape($flag) . "' AND user_id = " . (int)$cID);
           break;
         case 'cookies':
