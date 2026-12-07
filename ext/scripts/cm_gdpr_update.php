@@ -67,10 +67,12 @@ EOSQL
           $db->query("UPDATE action_recorder SET identifier = '::anonymized::' WHERE identifier = '" . $db->escape($flag) . "' AND user_id = " . (int)$cID);
           break;
         case 'cookies':
-          $_cookie_sess = $_POST['cookie'];
-
-          setcookie($_cookie_sess, '', time()-86400, '/');
-          unset($_COOKIE[$_cookie_sess]);
+          $_cookie_sess = $_POST['cookie'] ?? '';
+          
+          if (is_string($_cookie_sess) && ($_cookie_sess !== '') && ($_cookie_sess !== session_name()) && preg_match('/^[A-Za-z0-9_.-]+$/', $_cookie_sess)) {
+            setcookie($_cookie_sess, '', time()-86400, '/');
+            unset($_COOKIE[$_cookie_sess]);
+          }
         break;
       }
     
