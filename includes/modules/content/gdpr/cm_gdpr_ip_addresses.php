@@ -19,7 +19,7 @@
     }
 
     function execute() {
-      global $port_my_data;
+      global $port_my_data, $csrf_token;
 
       $ip_address = [];
 
@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded', function() {
       xhr.open('POST', 'ext/scripts/cm_gdpr_update.php', true);
       xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
       xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+      xhr.setRequestHeader('X-CSRF-Token', '{$csrf_token}');
       xhr.onload = function() {
         if (xhr.status >= 200 && xhr.status < 300) {
           parent.classList.add('list-group-item-danger');

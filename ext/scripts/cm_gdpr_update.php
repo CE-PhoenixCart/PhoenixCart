@@ -13,7 +13,12 @@
   chdir('../../');
   require 'includes/application_top.php';
 
-  if (!strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
+  if (
+    (strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'xmlhttprequest')
+    || !isset($_SESSION['gdpr_csrf_token'], $_SERVER['HTTP_X_CSRF_TOKEN'])
+    || !hash_equals($_SESSION['gdpr_csrf_token'], $_SERVER['HTTP_X_CSRF_TOKEN'])
+  ) {
+    http_response_code(403);
     die(':-\\');
   }
 
