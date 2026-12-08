@@ -20,6 +20,8 @@
 
     public function build_link() {
       $page = basename(Request::get_page());
+      $page_number = (int)($_GET['page'] ?? 0);
+      $arguments = [];
 
       $canonical = $GLOBALS['hooks']->cat('buildLink', ['page' => $page]);
 
@@ -34,20 +36,29 @@
             && ($GLOBALS['category_depth'] != 'top'))
           {
             $canonical = Guarantor::ensure_global('category_tree')->find_path($GLOBALS['current_category_id']);
-
-            return $GLOBALS['Linker']->build('index.php', ['view' => 'all', 'cPath' => $canonical], false);
+            $arguments = ['cPath' => $canonical];
           } elseif (isset($_GET['manufacturers_id']) && !Text::is_empty($_GET['manufacturers_id'])) {
-            return $GLOBALS['Linker']->build('index.php', ['view' => 'all', 'manufacturers_id' => (int)$_GET['manufacturers_id']], false);
+            $arguments = ['manufacturers_id' => (int)$_GET['manufacturers_id']];
+          } else {
+            return $GLOBALS['Linker']->build(null, [], false);
           }
 
-          return $GLOBALS['Linker']->build('index.php', [], false);
+          if ($page_number > 1) {
+            $arguments['page'] = $page_number;
+          }
+
+          return $GLOBALS['Linker']->build('index.php', $arguments, false);
 
         case 'product_info.php':
           return $GLOBALS['Linker']->build('product_info.php', ['products_id' => (int)$_GET['products_id']], false);
 
         case 'products_new.php':
         case 'specials.php':
-          return $GLOBALS['Linker']->build(null, ['view' => 'all'], false);
+          if ($page_number > 1) {
+            $arguments['page'] = $page_number;
+          }
+
+          return $GLOBALS['Linker']->build(null, $arguments, false);
 
         case 'info.php':
           if (isset($_GET['pages_id'])) {
