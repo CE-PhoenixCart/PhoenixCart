@@ -28,7 +28,7 @@
     }
 
     function execute() {
-      global $port_my_data;
+      global $port_my_data, $csrf_token;
 
       $reviews_query = $GLOBALS['db']->query("select r.*, pd.* from reviews r left join products_description pd on r.products_id = pd.products_id where r.customers_id = " . (int)$_SESSION['customer_id'] . " order by reviews_id desc");
       $num_reviews = mysqli_num_rows($reviews_query);
@@ -73,6 +73,7 @@ document.addEventListener('DOMContentLoaded', function() {
       xhr.open('POST', 'ext/scripts/cm_gdpr_update.php', true);
       xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
       xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+      xhr.setRequestHeader('X-CSRF-Token', '{$csrf_token}');
       xhr.onreadystatechange = function() {
         if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
           if (action === 'delete') {
