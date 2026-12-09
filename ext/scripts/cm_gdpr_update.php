@@ -33,8 +33,7 @@
           if (isset($_POST['action'])) {
             switch($_POST['action']) {
               case 'delete':
-              $db->query("DELETE FROM reviews_description WHERE reviews_id = '" . $flag . "' AND reviews_id IN (SELECT reviews_id FROM reviews WHERE customers_id = '" . $cID . "' AND reviews_id = '" . $flag . "')");
-              $db->query("DELETE FROM reviews WHERE customers_id = '" . $cID . "' AND reviews_id = '" . $flag . "'");
+              $db->query("DELETE r, rd FROM reviews r LEFT JOIN reviews_description rd ON r.reviews_id = rd.reviews_id WHERE r.customers_id = '" . (int)$cID . "' AND r.reviews_id = '" . (int)$flag . "'");
               break;
               case 'anonymize':
               $db->query(sprintf(<<<'EOSQL'
@@ -51,8 +50,7 @@ EOSQL
           if (isset($_POST['action'])) {
             switch($_POST['action']) {
               case 'delete':
-              $db->query("DELETE FROM testimonials_description WHERE testimonials_id = '" . $flag . "' AND testimonials_id IN (SELECT testimonials_id FROM testimonials WHERE customers_id = '" . $cID . "' AND testimonials_id = '" . $flag . "')");
-              $db->query("DELETE FROM testimonials WHERE customers_id = '" . $cID . "' AND testimonials_id = '" . $flag . "'");
+              $db->query("DELETE t, td FROM testimonials t LEFT JOIN testimonials_description td ON t.testimonials_id = td.testimonials_id WHERE t.customers_id = '" . (int)$cID . "' AND t.testimonials_id = '" . (int)$flag . "'");
               break;
               case 'anonymize':
               $db->query(sprintf(<<<'EOSQL'
