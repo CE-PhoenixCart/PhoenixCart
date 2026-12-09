@@ -64,4 +64,4 @@
   }
 
 // set SID once, even if empty
-  $SID = (! empty(session_id()) ? session_name() . '=' . session_id() : '');
+  $SID = (! isset($_COOKIE[session_name()]) ? session_name() . '=' . session_id() : '');
