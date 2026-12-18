@@ -24,6 +24,8 @@
 
   if (isset($_SESSION['customer_id'])) {
     $cID = (int)$_SESSION['customer_id'];
+    
+    $hooks->register_pipeline('actionable');
 
     if (isset($_POST['do'])) {
       switch($_POST['do']) {
@@ -77,6 +79,9 @@ EOSQL
             unset($_COOKIE[$_cookie_sess]);
           }
         break;
+        default:
+          $hooks->cat('addCase');
+          break;
       }
     
       if (in_array($_POST['do'], ['review', 'testimonial', 'notification', 'ip', 'cookies'], true)) {
