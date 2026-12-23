@@ -23,8 +23,10 @@
   if (Form::validate_action_is('process')) {
     $email_address = Text::input($_POST['email_address']);
 
-    $check_customer_query = $db->query($customer_data->build_read(['name', 'id'], 'customers', ['email_address' => $email_address]));
+    $check_customer_query = $db->query($customer_data->build_read(['name', 'id', 'email_address'], 'customers', ['email_address' => $email_address]));
     if ($check_customer = $check_customer_query->fetch_assoc()) {
+      $email_address = $customer_data->get('email_address', $check_customer);
+      
       $actionRecorder = new actionRecorder('ar_reset_password', $customer_data->get('id', $check_customer), $email_address);
 
       if ($actionRecorder->canPerform()) {
