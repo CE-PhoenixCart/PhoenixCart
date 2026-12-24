@@ -17,6 +17,32 @@
   $db = new Database($db_server, $db_username, $db_password, $db_database)
     or die('No database connection');
 
+  if (isset($_POST['CFG_TIME_ZONE'])) {
+    $cfg_time_zone = trim($_POST['CFG_TIME_ZONE']);
+    if (!in_array($cfg_time_zone, timezone_identifiers_list(), true)) {
+      die('Not a valid time zone');
+    }
+
+    $time_zone = var_export($cfg_time_zone, true);
+  } else {
+    $time_zone = 'date_default_timezone_get()';
+  }
+
+  $exported = [
+    'db' => [
+      'server' => var_export($db_server, true),
+      'username' => var_export($db_username, true),
+      'password' => var_export($db_password, true),
+      'database' => var_export($db_database, true),
+    ],
+    'http' => [],
+    'catalog' => [
+    ],
+    'admin' => [
+      'cookie' => [],
+    ],
+  ];
+
   installer::configure('STORE_NAME', Text::sanitize($_POST['CFG_STORE_NAME']));
   installer::configure('STORE_OWNER', Text::sanitize($_POST['CFG_STORE_OWNER_NAME']));
   installer::configure('STORE_OWNER_EMAIL_ADDRESS', Text::sanitize($_POST['CFG_STORE_OWNER_EMAIL_ADDRESS']));
@@ -52,10 +78,14 @@ EOSQL
   if (!empty($http_url['port'])) {
     $http_server .= ':' . $http_url['port'];
   }
+  $exported['http']['server'] = var_export($http_server, true);
+  $exported['http']['cookie']['domain'] = var_export($http_url['host'], true);
 
   if (substr($http_catalog, -1) !== '/') {
     $http_catalog .= '/';
   }
+  $exported['catalog']['ws'] = var_export($http_catalog, true);
+  $exported['catalog']['fs'] = var_export("$dir_fs_document_root/", true);
 
   $secure = ('on' === getenv('HTTPS'))
           ? "\n    'secure' => true,"
@@ -66,9 +96,9 @@ EOSQL
     $admin_folder = preg_replace('{[^a-zA-Z0-9]}', '', trim($_POST['CFG_ADMIN_DIRECTORY'])) ?: 'admin';
   }
 
-  $time_zone = isset($_POST['CFG_TIME_ZONE'])
-             ? "'" . trim($_POST['CFG_TIME_ZONE']) . "'"
-             : 'date_default_timezone_get()';
+  $exported['admin']['cookie']['path'] = var_export("$http_catalog$admin_folder", true);
+  $exported['admin']['ws'] = var_export("$http_catalog$admin_folder/", true);
+  $exported['admin']['fs'] = var_export("$dir_fs_document_root/$admin_folder/", true);
 
   $sharing_warning = TEXT_SHARING_WARNING;
 
@@ -76,24 +106,24 @@ EOSQL
 <?php
   error_reporting(E_ALL);
 
-  const HTTP_SERVER = '$http_server';
+  const HTTP_SERVER = {$exported['http']['server']};
   const COOKIE_OPTIONS = [
     'lifetime' => 0,
-    'domain' => '{$http_url['host']}',
-    'path' => '$http_catalog',
+    'domain' => {$exported['http']['cookie']['domain']},
+    'path' => {$exported['catalog']['ws']},
     'samesite' => 'Lax',$secure
   ];
-  const DIR_WS_CATALOG = '$http_catalog';
+  const DIR_WS_CATALOG = {$exported['catalog']['ws']};
 
   date_default_timezone_set($time_zone);
 
 $sharing_warning
-  const DIR_FS_CATALOG = '$dir_fs_document_root/';
+  const DIR_FS_CATALOG = {$exported['catalog']['fs']};
 
-  const DB_SERVER = '$db_server';
-  const DB_SERVER_USERNAME = '$db_username';
-  const DB_SERVER_PASSWORD = '$db_password';
-  const DB_DATABASE = '$db_database';
+  const DB_SERVER = {$exported['db']['server']};
+  const DB_SERVER_USERNAME = {$exported['db']['username']};
+  const DB_SERVER_PASSWORD = {$exported['db']['password']};
+  const DB_DATABASE = {$exported['db']['database']};
 
 EOPHP;
 
@@ -105,31 +135,31 @@ EOPHP;
 <?php
   error_reporting(E_ALL);
 
-  const HTTP_SERVER = '$http_server';
+  const HTTP_SERVER = {$exported['http']['server']};
   const COOKIE_OPTIONS = [
     'lifetime' => 0,
-    'domain' => '{$http_url['host']}',
-    'path' => '$http_catalog$admin_folder',
+    'domain' => {$exported['http']['cookie']['domain']},
+    'path' => {$exported['admin']['cookie']['path']},
     'samesite' => 'Lax',$secure
   ];
-  const DIR_WS_ADMIN = '$http_catalog$admin_folder/';
+  const DIR_WS_ADMIN = {$exported['admin']['ws']};
 
-  const HTTP_CATALOG_SERVER = '$http_server';
-  const DIR_WS_CATALOG = '$http_catalog';
+  const HTTP_CATALOG_SERVER = {$exported['http']['server']};
+  const DIR_WS_CATALOG = {$exported['catalog']['ws']};
 
   date_default_timezone_set($time_zone);
 
-  const DIR_FS_CATALOG = '$dir_fs_document_root/';
+  const DIR_FS_CATALOG = {$exported['catalog']['fs']};
 
-  const DIR_FS_DOCUMENT_ROOT = '$dir_fs_document_root/';
-  const DIR_FS_ADMIN = '$dir_fs_document_root/$admin_folder/';
+  const DIR_FS_DOCUMENT_ROOT = {$exported['catalog']['fs']};
+  const DIR_FS_ADMIN = {$exported['admin']['fs']};
   const DIR_FS_BACKUP = DIR_FS_ADMIN . 'backups/';
 
 $sharing_warning
-  const DB_SERVER = '$db_server';
-  const DB_SERVER_USERNAME = '$db_username';
-  const DB_SERVER_PASSWORD = '$db_password';
-  const DB_DATABASE = '$db_database';
+  const DB_SERVER = {$exported['db']['server']};
+  const DB_SERVER_USERNAME = {$exported['db']['username']};
+  const DB_SERVER_PASSWORD = {$exported['db']['password']};
+  const DB_DATABASE = {$exported['db']['database']};
 
 EOPHP;
 
