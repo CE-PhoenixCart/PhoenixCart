@@ -19,7 +19,7 @@
     }
 
     function execute() {
-      global $port_my_data;
+      global $port_my_data, $csrf_token;
 
       if (count($_COOKIE) > 0) {
         $port_my_data['YOU']['SITE']['COOKIES']['COUNT'] = count($_COOKIE);
@@ -51,6 +51,7 @@ document.addEventListener('DOMContentLoaded', function() {
       xhr.open('POST', 'ext/scripts/cm_gdpr_update.php', true);
       xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
       xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');      
+      xhr.setRequestHeader('X-CSRF-Token', '{$csrf_token}');
       xhr.onreadystatechange = function() {
         if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
           tr.classList.add('danger', 'text-danger');

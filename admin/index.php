@@ -28,7 +28,7 @@
 
   <div class="row">
     <div class="col">
-      <h1 class="display-4 mb-2"><?= STORE_NAME ?></h1>
+      <h1 class="display-4 mb-2"><?= sprintf(PAGE_TITLE, strtoupper($_SESSION['admin']['username'])) ?></h1>
     </div>
     <div class="col-12 col-lg-6 text-start text-lg-end align-self-center pb-1">
       <?=

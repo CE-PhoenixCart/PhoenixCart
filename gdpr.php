@@ -14,6 +14,11 @@
 
   $hooks->register_pipeline('loginRequired');
   $hooks->cat('injectRedirect');
+  
+  if (!isset($_SESSION['gdpr_csrf_token'])) {
+    $_SESSION['gdpr_csrf_token'] = bin2hex(random_bytes(32));
+  }
+  $csrf_token = $_SESSION['gdpr_csrf_token'];
 
   $port_my_data = [];
   $hooks->cat('injectData');

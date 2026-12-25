@@ -165,16 +165,21 @@ class hook_admin_siteWide_hMenu {
         $output .= '</div>';
       $output .= '</nav>';
       
-      $output .= '<div class="col bg-light mb-1 border-bottom d-print-none d-flex align-items-center gap-2 py-1 px-3">';
+      $output .= '<div class="col mb-1 border-bottom d-print-none d-flex align-items-center gap-2 py-1 px-3">';
         $output .= '<div class="input-group flex-grow-0" style="max-width:250px;">';
           $output .= '<span class="input-group-text"><i class="fas fa-keyboard text-secondary"></i></span>';
           $output .= '<input data-command-launcher type="text" class="form-control form-control-sm shadow-none" placeholder="Ctrl+K">';
         $output .= '</div>';
         $output .= '<ul class="nav ms-auto">';
-          $output .= '<li class="nav-item"><a class="nav-link" target="_blank" rel="noreferrer" href="https://phoenixcart.org/forum/">' . HEADER_TITLE_PHOENIX_CLUB . '</a></li>';
-          $output .= '<li class="nav-item"><a class="nav-link" target="_blank" rel="noreferrer" href="https://phoenixcart.org/phoenixcartwiki/index.php">' . HEADER_TITLE_PHOENIX_WIKI . '</a></li>';
-          $output .= '<li class="nav-item"><a class="nav-link" target="_blank" rel="noreferrer" href="https://phoenixcart.org/forum/addons/">' . HEADER_TITLE_CERTIFIED_ADDONS . '</a></li>';
-          $output .= '<li class="nav-item"><a class="nav-link" target="_blank" rel="noreferrer" href="https://phoenixcart.org/forum/app.php/developers">' . HEADER_TITLE_CERTIFIED_DEVELOPERS . '</a></li>';
+          $output .= '<li class="nav-item dropdown">';
+            $output .= '<a class="nav-link text-dark-emphasis dropdown-toggle" href="#" id="navbar_phoenix" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">' . HEADER_TITLE_EXTERNAL_LINKS . '</a>';
+            $output .= '<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbar_phoenix">';
+              $output .= '<li><a class="dropdown-item" target="_blank" rel="noreferrer" href="https://phoenixcart.org/forum/">' . HEADER_TITLE_PHOENIX_CLUB . '</a></li>';
+              $output .= '<li><a class="dropdown-item" target="_blank" rel="noreferrer" href="https://phoenixcart.org/phoenixcartwiki/index.php">' . HEADER_TITLE_PHOENIX_WIKI . '</a></li>';
+              $output .= '<li><a class="dropdown-item" target="_blank" rel="noreferrer" href="https://phoenixcart.org/forum/addons/">' . HEADER_TITLE_CERTIFIED_ADDONS . '</a></li>';
+              $output .= '<li><a class="dropdown-item" target="_blank" rel="noreferrer" href="https://phoenixcart.org/forum/app.php/developers">' . HEADER_TITLE_CERTIFIED_DEVELOPERS . '</a></li>';
+            $output .= '</ul>';
+          $output .= '</li>';
           $output .= '<li class="nav-item"><a class="nav-link" href="' . $GLOBALS['Admin']->catalog('') . '">' . HEADER_TITLE_ONLINE_CATALOG . '</a></li>';
           $output .= '<li class="nav-item"><a class="nav-link text-danger" href="' . $GLOBALS['Admin']->link('login.php', ['action' => 'logoff']) . '">'
                    . sprintf(HEADER_TITLE_LOGOFF, $_SESSION['admin']['username'])

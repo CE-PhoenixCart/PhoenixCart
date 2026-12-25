@@ -61,7 +61,7 @@
           'title' => 'Modal Popup Size',
           'value' => 'modal-md',
           'desc' => 'Choose the size of the Popup.  sm = small, md = medium etc.',
-          'set_func' => "Config::select_one(['modal-sm', 'modal-md', 'modal-lg', 'modal-xl'], ",
+          'set_func' => "Config::select_one(['modal-sm', 'modal-md', 'modal-lg', 'modal-xl', 'modal-xxl'], ",
         ],
         $this->config_key_base . 'SWIPE_ARROWS' => [
           'title' => 'Show Swipe Arrows',

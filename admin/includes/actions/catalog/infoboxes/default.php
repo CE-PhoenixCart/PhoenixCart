@@ -35,7 +35,7 @@
       $contents[] = ['class' => 'text-center', 'text' => $Admin->button(IMAGE_MOVE, 'fas fa-arrows-alt', 'btn-light', $link->set_parameter('action', 'move_category'))];
     } elseif (isset($product) && ($product instanceof Product)) {
 // product info box contents
-      $link->set_parameter('cPath', $cPath)->set_parameter('pID', $product->get('id'));
+      $link->set_parameter('cPath', ($product->get('categories_id') ?? $cPath))->set_parameter('pID', $product->get('id'));
       $heading = $product->get('name');
 
       $contents[] = [

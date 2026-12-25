@@ -12,7 +12,7 @@
 ?>
   
   
-  <div class="form-floating mb-2">
+  <div class="form-floating mb-2 cd-<?= strtolower(substr($input_id, 5)) ?>">
     <?= $input ?>
     <label for="<?= $input_id ?>"><?= $label_text ?></label>
   </div>

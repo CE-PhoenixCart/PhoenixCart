@@ -19,7 +19,7 @@
     }
 
     function execute() {
-      global $port_my_data;
+      global $port_my_data, $csrf_token;
 
       $notifications_query = $GLOBALS['db']->query("select pn.*, pd.* from products_notifications pn left join products_description pd on pn.products_id = pd.products_id where pn.customers_id = " . (int)$_SESSION['customer_id'] . " and pd.language_id = " . (int)$_SESSION['languages_id'] . " order by pd.products_name");
       $num_notifications = mysqli_num_rows($notifications_query);
@@ -56,6 +56,7 @@ document.addEventListener('DOMContentLoaded', function() {
       xhr.open('POST', 'ext/scripts/cm_gdpr_update.php', true);
       xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
       xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+      xhr.setRequestHeader('X-CSRF-Token', '{$csrf_token}');
       xhr.onload = function() {
         if (xhr.status >= 200 && xhr.status < 300) {
             parent.classList.add('list-group-item-danger');
